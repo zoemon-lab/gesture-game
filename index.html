@@ -10,6 +10,12 @@
 <meta property="og:title" content="ジェスチャーゲーム｜お題・時間・得点までおまかせ">
 <meta property="og:type" content="website">
 <meta property="og:description" content="学級レクやアイスブレイクで使えるジェスチャーゲーム。30テーマ・1100以上のお題、チーム対抗の得点、タイマー、みんなで演じる・おでこ・伝言など4つの遊び方。自分のお題づくりとカード印刷もできます。">
+<meta property="og:url" content="https://zoemon-lab.github.io/gesture-game/">
+<meta property="og:site_name" content="ぞえもんの先生アプリ">
+<meta property="og:image" content="https://zoemon-lab.github.io/gesture-game/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -136,6 +142,7 @@ nav.tabs button.on{background:none;color:#ffe2a6;border-color:var(--a)}
 .chip.on .em{filter:brightness(0)}
 .tgs{display:grid;gap:14px;margin-bottom:12px}.tg>b{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);margin-bottom:7px}.tgb{font-size:13px;font-weight:700;color:#ffdb97;text-decoration:underline;text-underline-offset:3px;padding:8px 6px;margin:-8px 0}
 .addw{border-style:dashed;border-color:#a98556;color:#ffdb97}.cnt1{font-size:12px;opacity:.7;margin-left:4px}
+.ftl{color:#ffdb97;text-decoration:underline;text-underline-offset:3px;padding:10px 8px;font-size:13px}
 /* 灯りのついた布 */
 .kage{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .hero{position:relative;margin:-4px -14px 6px;overflow:hidden}
@@ -234,7 +241,7 @@ body.staging{overflow:hidden}
   </header>
   <nav class="tabs" id="tabs"></nav>
   <main id="main"></main>
-  <footer class="small muted">お題と得点はこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。</footer>
+  <footer class="small muted">お題と得点はこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。<button class='ftl' data-act='about'>利用について</button></footer>
 </div>
 <div id="print"></div>
 <dialog id="dlg"></dialog>
@@ -658,7 +665,8 @@ function vCard(){const n=pool().length,c=S.card;return `<div class="card"><h2>�
 function vHow(){return `<div class="card"><h2>おやくそく</h2><ul class="rules"><li>声を出さない。口の形でも伝えない。</li><li>空中に文字を書かない。</li><li>近くにある本物を指ささない。</li><li>当てる人は、まちがえても何回でも答えてよい。</li><li>人の体つきや話し方をからかう動きはしない。</li></ul></div>
  <div class="card"><h2>4つのあそび方</h2>${Object.entries(STY).map(([k,s])=>`<div class="howrow">${thumb(k)}<div><b>${s.n}</b><p>${s.how}</p></div></div>`).join('')}</div>
  <div class="card"><h2>進めるときのコツ</h2><ul class="rules"><li>人前で演じるのが苦手な子がいるときは、「みんなで演じる」か、2人組で演じる形がおすすめです。</li><li>はじめは「やさしい」だけにすると、テンポよく当たります。</li><li>判定をまちがえたら、ゲーム中は「ひとつもどす」、終わった後は結果のお題をタップして直せます。</li></ul></div>
- <div class="card"><h2>キーボード・リモコン</h2><ul class="rules"><li>正解：→、Enter、スペース、PageDown（プレゼン用リモコンの「次へ」）</li><li>パス：←、PageUp（リモコンの「前へ」）</li><li>一時停止：P　／　ひとつもどす：Z　／　やめる：Esc</li></ul></div>`}
+ <div class="card"><h2>キーボード・リモコン</h2><ul class="rules"><li>正解：→、Enter、スペース、PageDown（プレゼン用リモコンの「次へ」）</li><li>パス：←、PageUp（リモコンの「前へ」）</li><li>一時停止：P　／　ひとつもどす：Z　／　やめる：Esc</li></ul></div>
+ <div class="card" id="about"><h2>利用について</h2><ul class="rules"><li>無料で使えます。登録はいりません。授業や学級レク、行事などで自由にお使いください。</li><li>はじめに一度開いておくと、次からは通信がなくても使えます。</li><li>足したお題と得点は、この端末のブラウザの中だけに保存されます。共用の端末では、次に使う人にも見えます。ブラウザの履歴やデータを消すとなくなるので、残したいときは下の「バックアップ」で書き出してください。</li><li>自分のお題には、子どもの名前や個人のことを書かないでください。「リンクで配る」のリンクには、お題の中身が入っています。</li><li>体を動かすお題があります。まわりを広くあけて、安全を確かめてから始めてください。</li><li>地震や台風など、つらい思いをした人がいるかもしれないお題は、「お題」のページで出さないようにできます。</li></ul></div>`}
 
 /* ---------- 舞台 ---------- */
 let P=null,wl=null;
@@ -740,7 +748,7 @@ const ACT={newGame(){newGame()},hq(){if(HQ.on){HQ.i=(HQ.i+1)%ACTS.length;HQ.on=f
   async quit(){if(!isDone(S.game)&&doneN(S.game)&&!await confirmBox('ゲームをやめて、設定にもどりますか？\nここまでの得点は消えます。','やめる','warn'))return;S.game=null;save();render()},
   async undoTurn(){const g=S.game;if(!await confirmBox('前の回の得点を消して、もう一度やりますか？','やり直す'))return;(g.style==='relay'?g.qs:g.turns).pop();save();render()},
   finishNow(){const g=S.game;g.rounds=g.style==='relay'?g.qs.length:Math.ceil(g.turns.length/g.teams.length);if(!isDone(g)){toast('全チームの回数がそろったら結果が出ます');}save();render();if(isDone(g))SE.win()},
-  mineNew(){mineForm()},addWord(){addWord()},offClear(){S.off=[];save();render()},usedClear(){S.used=[];save();render();toast('出たお題の記録を消しました')},print:printCards};
+  mineNew(){mineForm()},addWord(){addWord()},about(){tab='how';render();$('#about').scrollIntoView({block:'center'})},offClear(){S.off=[];save();render()},usedClear(){S.used=[];save();render();toast('出たお題の記録を消しました')},print:printCards};
 document.addEventListener('click',async e=>{const q=(s)=>e.target.closest(s);let b;if(q('dialog'))return;
   if(stage()){if(b=q('[data-st]')){if(!b.disabled)ST[b.dataset.st]?.()}else if(b=q('[data-fix]')){const w=S.game.turns.at(-1).words[+b.dataset.fix];if(w.r==='ok')w.r=w.r0||'pass';else{w.r0=w.r;w.r='ok'}save();const sc=$('#stage .scr').scrollTop;drawResult();$('#stage .scr').scrollTop=sc}else if(b=q('[data-got]')){const i=+b.dataset.got;P.got=P.got.includes(i)?P.got.filter(x=>x!==i):[...P.got,i];drawReveal()}return}
   if(b=q('[data-tab]')){tab=b.dataset.tab;render();scrollTo(0,0)}
